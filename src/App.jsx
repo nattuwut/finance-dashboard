@@ -34,11 +34,11 @@ function App() {
         <h2>Recent Transactions</h2>
         {transactions.map((transaction) => (
           <div className="transaction" key={transaction.id}>
-            <div>
+            <div className="nameType">
               <h3>{transaction.name}</h3>
-              <p>{transaction.type}</p>
+              <p className={transaction.type === "Income" ? "income" : "expense"}>{transaction.type}</p>
             </div>
-            <p>{transaction.amount}</p>
+            <p className="amount">{transaction.amount}</p>
           </div>
         ))}
       </div>

@@ -56,3 +56,27 @@ body {
   padding: 1rem;
   border-bottom: 1px solid #f4f6f8;
 }
+
+.transaction .nameType h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.transaction .nameType p {
+  margin: 0;
+  font-size: 14px;
+  color: gray;
+}
+
+.transaction .nameType .income {
+  color:#16a34a;
+}
+
+.transaction .nameType .expense {
+  color: #dc2626;
+}
+
+.transaction .amount {
+  font-weight: bold;
+  font-size: 16px;
+}
