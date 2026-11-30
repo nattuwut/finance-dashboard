@@ -1,12 +1,13 @@
 import './App.css';
-
-const transactions = [
-  { id: 1, name: "Salary", type: "Income", amount: 35000 },
-  { id: 2, name: "Shopping", type: "Expense", amount: 3500 },
-  { id: 3, name: "Food", type: "Expense", amount: 1500 }
-];
+import { useState } from 'react';
 
 function App() {
+  const [transactions, setTransactions] = useState([
+    { id: 1, name: "Salary", type: "Income", amount: 35000 },
+    { id: 2, name: "Shopping", type: "Expense", amount: 3500 },
+    { id: 3, name: "Food", type: "Expense", amount: 1500 }
+  ]);
+
   return (
     <div className="dashboard">
       <h1>Finance Dashboard</h1>
@@ -32,6 +33,18 @@ function App() {
       </div>
       <div className="transactions">
         <h2>Recent Transactions</h2>
+        <button onClick={() => {
+          setTransactions([ 
+            ...transactions,{
+              id: 4,
+              name: "coffee",
+              type: "Expense",
+              amount: 120
+            }
+          ])
+        }}>
+          Add Test Transaction
+        </button>
         {transactions.map((transaction) => (
           <div className="transaction" key={transaction.id}>
             <div className="nameType">
