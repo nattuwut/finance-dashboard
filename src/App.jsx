@@ -16,6 +16,17 @@ function App() {
 
   const [editingId, setEditingId] = useState(null);
 
+  const [search, setSearch] = useState("");
+
+  const [filterType, setFilterType] = useState("All");
+
+  const filteredTransactions = transactions.filter((transaction) => {
+    return (
+      (filterType === "All" || transaction.type === filterType) &&
+      transaction.name.toLowerCase().includes(search.toLowerCase())
+    );
+  });
+
   function handleSubmit(e) {
     e.preventDefault();
     if (name.trim() === "") return;
@@ -118,36 +129,54 @@ function App() {
           </button>
         )}
 
-        {transactions.map((transaction) => (
-          <div className="transaction" key={transaction.id}>
+        <input
+          type="text"
+          placeholder="Search transaction..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
 
-            <div className="nameType">
-              <h3>{transaction.name}</h3>
-              <p className={transaction.type === "Income" ? "income" : "expense"}>{transaction.type}</p>
+        <select
+          value={filterType}
+          onChange={(e) => setFilterType(e.target.value)}
+        >
+          <option value="All">All Transactions</option>
+          <option value="Income">Income</option>
+          <option value="Expense">Expense</option>
+        </select>
+
+        {filteredTransactions.length > 0 ? (
+          filteredTransactions.map((transaction) => (
+            <div className="transaction" key={transaction.id}>
+
+              <div className="nameType">
+                <h3>{transaction.name}</h3>
+                <p className={transaction.type === "Income" ? "income" : "expense"}>{transaction.type}</p>
+              </div>
+
+              <p className="amount">{transaction.amount}</p>
+
+              <button type="button" onClick={() => handleDelete(transaction.id)}>
+                Delete
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setEditingId(transaction.id);
+                  setName(transaction.name);
+                  setType(transaction.type);
+                  setAmount(transaction.amount);
+                }}
+              >
+                Edit
+              </button>
             </div>
 
-            <p className="amount">{transaction.amount}</p>
+          ))
+        ) : <p>No transactions found.</p>}
 
-            <button type="button" onClick={() => handleDelete(transaction.id)}>
-              Delete
-            </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                setEditingId(transaction.id);
-                setName(transaction.name);
-                setType(transaction.type);
-                setAmount(transaction.amount);
-              }
-
-              }
-
-            >
-              Edit
-            </button>
-          </div>
-        ))}
       </div>
     </div>
 
