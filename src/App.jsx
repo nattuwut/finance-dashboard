@@ -1,12 +1,28 @@
 import './App.css';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 function App() {
-  const [transactions, setTransactions] = useState([
-    { id: 1, name: "Salary", type: "Income", amount: 35000 },
-    { id: 2, name: "Shopping", type: "Expense", amount: 3500 },
-    { id: 3, name: "Food", type: "Expense", amount: 1500 }
-  ]);
+  const [transactions, setTransactions] = useState(() => {
+    const savedTransactions = localStorage.getItem("transactions");
+
+    try {
+      if (savedTransactions) {
+        return JSON.parse(savedTransactions);
+      }
+    } catch (error) {
+      console.error("Error loading transactions:", error);
+    }
+
+    return [
+      { id: 1, name: "Salary", type: "Income", amount: 35000 },
+      { id: 2, name: "Shopping", type: "Expense", amount: 3500 },
+      { id: 3, name: "Food", type: "Expense", amount: 1500 }
+    ];
+  });
+
+  useEffect(() => {
+    localStorage.setItem("transactions", JSON.stringify(transactions));
+  }, [transactions]);
 
   const [type, setType] = useState("Expense");
 
