@@ -69,7 +69,7 @@ body {
 }
 
 .transaction .nameType .income {
-  color:#16a34a;
+  color: #16a34a;
 }
 
 .transaction .nameType .expense {
@@ -81,11 +81,89 @@ body {
   font-size: 16px;
 }
 
+.delete-btn {
+  background-color: #fee2e2;
+  color: #dc2626;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background-color: #dbeafe;
+  color: #2563eb;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background-color: #fecaca;
+}
+
+.edit-btn:hover {
+  background-color: #bfdbfe;
+}
+
+.delete-btn,
+.edit-btn {
+  transition: background-color 0.2s ease;
+}
+
+.transactions form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.transactions form input,
+.transactions form select {
+  flex: 1;
+}
+
+.transactions form button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.transactions form button:hover {
+  background-color: #1d4ed8;
+}
+
+.transactions form button {
+  transition: background-color 0.2s ease;
+}
+
+.search-filter {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-filter input {
+  flex: 1;
+}
+
+.search-filter input,
+.search-filter select {
+  padding: 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
 @media (max-width: 768px) {
   .summary-cards {
-  display: flex;
-  flex-direction: column;
-}
+    display: flex;
+    flex-direction: column;
+  }
 
   .dashboard {
     margin: 1rem;
@@ -94,8 +172,28 @@ body {
   .card {
     padding: 1rem;
   }
-  
+
   .transactions {
     padding: 1rem;
+  }
+
+  .transaction {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .transaction .nameType {
+    flex: 1;
+  }
+
+  .transaction button {
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+  }
+
+  .transactions form input,
+  .transactions form select,
+  .transactions form button {
+    width: 100%;
   }
 }

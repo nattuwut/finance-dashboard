@@ -43,6 +43,14 @@ function App() {
     );
   });
 
+  const totalIncome = transactions
+    .filter((transaction) => transaction.type === "Income")
+    .reduce((total, transaction) => total + transaction.amount, 0);
+
+  const totalExpenses = transactions
+    .filter((transaction) => transaction.type === "Expense")
+    .reduce((total, transaction) => total + transaction.amount, 0);
+
   function handleSubmit(e) {
     e.preventDefault();
     if (name.trim() === "") return;
@@ -50,7 +58,7 @@ function App() {
     if (editingId === null) {
       setTransactions([
         ...transactions, {
-          id: transactions.length + 1,
+          id: Date.now(),
           name: name,
           type: type,
           amount: parseFloat(amount)
@@ -90,17 +98,17 @@ function App() {
 
         <div className="card">
           <h2>Total Balance</h2>
-          <p>25,000</p>
+          <p>{(totalIncome - totalExpenses).toLocaleString()}</p>
         </div>
 
         <div className="card">
           <h2>Income</h2>
-          <p>35,000</p>
+          <p>{totalIncome.toLocaleString()}</p>
         </div>
 
         <div className="card">
           <h2>Expenses</h2>
-          <p>10,000</p>
+          <p>{totalExpenses.toLocaleString()}</p>
         </div>
 
       </div>
@@ -145,21 +153,23 @@ function App() {
           </button>
         )}
 
-        <input
-          type="text"
-          placeholder="Search transaction..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+        <div className="search-filter">
+          <input
+            type="text"
+            placeholder="Search transaction..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
 
-        <select
-          value={filterType}
-          onChange={(e) => setFilterType(e.target.value)}
-        >
-          <option value="All">All Transactions</option>
-          <option value="Income">Income</option>
-          <option value="Expense">Expense</option>
-        </select>
+          <select
+            value={filterType}
+            onChange={(e) => setFilterType(e.target.value)}
+          >
+            <option value="All">All Transactions</option>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+          </select>
+        </div>
 
         {filteredTransactions.length > 0 ? (
           filteredTransactions.map((transaction) => (
@@ -170,13 +180,14 @@ function App() {
                 <p className={transaction.type === "Income" ? "income" : "expense"}>{transaction.type}</p>
               </div>
 
-              <p className="amount">{transaction.amount}</p>
+              <p className="amount">{transaction.amount.toLocaleString()}</p>
 
-              <button type="button" onClick={() => handleDelete(transaction.id)}>
+              <button className="delete-btn" type="button" onClick={() => handleDelete(transaction.id)}>
                 Delete
               </button>
 
               <button
+                className="edit-btn"
                 type="button"
                 onClick={() => {
                   setEditingId(transaction.id);
