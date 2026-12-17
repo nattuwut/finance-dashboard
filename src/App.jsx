@@ -201,7 +201,10 @@ function App() {
             </div>
 
           ))
-        ) : <p>No transactions found.</p>}
+        ) : <div className="empty-state">
+          <h3>No transactions found</h3>
+          <p>Try adding a new transaction or changing your search.</p>
+        </div>}
 
 
       </div>
