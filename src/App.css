@@ -176,6 +176,13 @@ body {
   font-size: 14px;
 }
 
+.error-message {
+  color: #dc2626;
+  font-size: 14px;
+  margin: 0;
+  width: 100%;
+}
+
 @media (max-width: 768px) {
   .summary-cards {
     display: flex;

@@ -36,6 +36,8 @@ function App() {
 
   const [filterType, setFilterType] = useState("All");
 
+  const [error, setError] = useState("");
+
   const filteredTransactions = transactions.filter((transaction) => {
     return (
       (filterType === "All" || transaction.type === filterType) &&
@@ -53,8 +55,17 @@ function App() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    if (name.trim() === "") return;
-    if (amount.trim() === "" || isNaN(amount) || parseFloat(amount) <= 0) return;
+    if (name.trim() === "") {
+      setError("Please enter transaction name.");
+      return;
+    }
+    if (amount.trim() === "" || isNaN(amount) || parseFloat(amount) <= 0) {
+      setError("Please enter a valid transaction amount.");
+      return;
+    }
+
+    setError("");
+
     if (editingId === null) {
       setTransactions([
         ...transactions, {
@@ -120,7 +131,10 @@ function App() {
             type="text"
             placeholder="Enter transaction name"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              setError("");
+            }}
           />
 
           <select value={type} onChange={(e) => setType(e.target.value)}>
@@ -132,12 +146,16 @@ function App() {
             type="number"
             placeholder="Enter amount"
             value={amount}
-            onChange={(e) => setAmount(e.target.value)}
+            onChange={(e) => {
+              setAmount(e.target.value);
+              setError("");
+            }}
           />
 
           <button type="submit">
             {editingId === null ? "Add Transaction" : "Save Changes"}
           </button>
+          {error && <p className="error-message">{error}</p>}
         </form>
 
         {editingId !== null && (
@@ -147,6 +165,7 @@ function App() {
               setEditingId(null);
               setName("");
               setAmount("");
+              setError("");
             }}
           >
             Cancel
@@ -194,6 +213,7 @@ function App() {
                   setName(transaction.name);
                   setType(transaction.type);
                   setAmount(transaction.amount);
+                  setError("");
                 }}
               >
                 Edit
